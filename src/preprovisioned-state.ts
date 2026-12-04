@@ -8,8 +8,8 @@ import {
   parseNativeReferencePolicy,
 } from "@/worker-state-bindings.ts";
 
-// Pinned to @alchemy.run/cloudflare 2.0.0-beta.85 StateStore/Api.ts.
-const CLOUDFLARE_STATE_VERSION = 8;
+// The beta.88 client supports both existing v8 preview stores and v9 stores.
+const CLOUDFLARE_STATE_VERSIONS = new Set([8, 9]);
 
 const failure = () =>
   new StateStoreError({
@@ -90,7 +90,7 @@ export const preprovisionedState = (
           },
         });
 
-        if ((yield* guarded.getVersion()) !== CLOUDFLARE_STATE_VERSION) {
+        if (!CLOUDFLARE_STATE_VERSIONS.has(yield* guarded.getVersion())) {
           return yield* failure();
         }
 

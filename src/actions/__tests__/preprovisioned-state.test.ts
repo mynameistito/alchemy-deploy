@@ -36,28 +36,31 @@ const run = (
   );
 };
 
-test("public state client checks version then authenticated metadata with redirects disabled", async () => {
-  const requests: string[] = [];
+test.each([8, 9])(
+  "public state client accepts v%i and checks authenticated metadata with redirects disabled",
+  async (version) => {
+    const requests: string[] = [];
 
-  const handler = (
-    input: Parameters<typeof fetch>[0],
-    init?: Parameters<typeof fetch>[1]
-  ) => {
-    const url = String(input);
-    requests.push(new URL(url).pathname);
-    expect(init?.redirect).toBe("error");
-    expect(new Headers(init?.headers).get("authorization")).toBe(
-      "Bearer synthetic-secret"
-    );
+    const handler = (
+      input: Parameters<typeof fetch>[0],
+      init?: Parameters<typeof fetch>[1]
+    ) => {
+      const url = String(input);
+      requests.push(new URL(url).pathname);
+      expect(init?.redirect).toBe("error");
+      expect(new Headers(init?.headers).get("authorization")).toBe(
+        "Bearer synthetic-secret"
+      );
 
-    return Promise.resolve(
-      Response.json(url.endsWith("/version") ? { version: 8 } : ["docs"])
-    );
-  };
+      return Promise.resolve(
+        Response.json(url.endsWith("/version") ? { version } : ["docs"])
+      );
+    };
 
-  expect(await run(env, handler)).toEqual(["docs"]);
-  expect(requests).toEqual(["/version", "/state/stacks", "/state/stacks"]);
-});
+    expect(await run(env, handler)).toEqual(["docs"]);
+    expect(requests).toEqual(["/version", "/state/stacks", "/state/stacks"]);
+  }
+);
 
 test("rejects bad settings, versions, auth and redirects without leaking secrets", async () => {
   for (const bad of [
@@ -78,6 +81,7 @@ test("rejects bad settings, versions, auth and redirects without leaking secrets
 
   for (const response of [
     Response.json({ version: 7 }),
+    Response.json({ version: 10 }),
     new Response(null, {
       headers: { location: "https://other.example" },
       status: 302,
