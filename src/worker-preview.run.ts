@@ -19,6 +19,7 @@ import { layer as fetchHttpClientLayer } from "effect/http/FetchHttpClient";
 import { z } from "zod";
 
 import { preprovisionedState } from "@/preprovisioned-state.ts";
+import { requireProvisionedPreviewState } from "@/preview-state-policy.ts";
 import { parseRateLimitBindings } from "@/worker-rate-limit-bindings.ts";
 import {
   nativeReferenceBindings,
@@ -174,7 +175,7 @@ export default Stack(
             Effect.map((stage) => preprovisionedState(Bun.env, stage))
           )
         ).pipe(Layer.provide(fetchHttpClientLayer))
-      : cloudflareState(),
+      : cloudflareState().pipe(Layer.provide(requireProvisionedPreviewState)),
   },
   effectGen(workerPreviewStack)
 );
