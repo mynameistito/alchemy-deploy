@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.4
+
+### Patch Changes
+
+- b28cbcb: Run the deployment and reporting actions on Bun 1.5.0 and update the trusted preview runtime to Effect 4.2.1 with matching platform packages.
+
 ## 4.0.3
 
 ### Patch Changes
