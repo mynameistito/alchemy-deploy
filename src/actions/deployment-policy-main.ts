@@ -434,8 +434,8 @@ const main = async (): Promise<number> => {
   }
 
   const github = createGitHubApi({
-    apiUrl: Bun.env.GITHUB_API_URL ?? "https://api.github.com",
     owner,
+    apiUrl: Bun.env.GITHUB_API_URL ?? "https://api.github.com",
     repository: name,
     token: token.value,
   });

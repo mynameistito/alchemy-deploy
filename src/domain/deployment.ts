@@ -82,7 +82,7 @@ export const parseDeploymentStage = (
   if (input && PREVIEW_STAGE.test(input)) {
     const pullRequest = Number(input.slice(3));
 
-    return ok({ _tag: "preview", pullRequest, value: input });
+    return ok({ pullRequest, _tag: "preview", value: input });
   }
 
   return err(

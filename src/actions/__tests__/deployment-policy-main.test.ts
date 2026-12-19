@@ -41,8 +41,8 @@ const github = (
         headRepositoryId: 7,
         number: 42,
         repositoryId: 7,
-        sha,
         state: "open" as const,
+        sha,
       })
     ),
   getWorkflowId: () => Promise.resolve(ok(12)),
@@ -81,8 +81,8 @@ describe("deployment policy action boundary", () => {
               headRepositoryId: 8,
               number: 42,
               repositoryId: 7,
-              sha,
               state: "open",
+              sha,
             })
           ),
       })
@@ -99,8 +99,8 @@ describe("deployment policy action boundary", () => {
               headRepositoryId: 8,
               number: 42,
               repositoryId: 7,
-              sha,
               state: "open",
+              sha,
             })
           ),
       })
@@ -134,7 +134,7 @@ describe("deployment policy action boundary", () => {
     const result = await outputs(written);
     expect(result).toEqual({
       _tag: "ok",
-      value: { kind: "deploy", sha, stage: "pr-42" },
+      value: { sha, kind: "deploy", stage: "pr-42" },
     });
     expect(written).toEqual({
       cleanup: "false",
@@ -195,8 +195,8 @@ describe("deployment policy action boundary", () => {
               headRepositoryId: 8,
               number: 42,
               repositoryId: 7,
-              sha,
               state: "open",
+              sha,
             })
           ),
       })
@@ -213,8 +213,8 @@ describe("deployment policy action boundary", () => {
               headRepositoryId: 8,
               number: 42,
               repositoryId: 7,
-              sha,
               state: "open",
+              sha,
             })
           ),
       }),
@@ -228,7 +228,7 @@ describe("deployment policy action boundary", () => {
       github({
         listDeployments: () =>
           Promise.resolve(
-            ok([{ id: 1, sha, state: "in_progress", worker: "api" }])
+            ok([{ sha, id: 1, state: "in_progress", worker: "api" }])
           ),
       })
     );
@@ -240,7 +240,7 @@ describe("deployment policy action boundary", () => {
       github({
         listDeployments: () =>
           Promise.resolve(
-            ok([{ id: 2, sha, state: "in_progress", worker: "other" }])
+            ok([{ sha, id: 2, state: "in_progress", worker: "other" }])
           ),
       })
     );

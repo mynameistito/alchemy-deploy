@@ -585,8 +585,8 @@ export const createGitHubApi = (
 
       const details = pullRequestDetailsSchema.safeParse({
         headRepositoryId,
-        number: json.data.number,
         repositoryId,
+        number: json.data.number,
         sha: head.success ? head.data.sha : undefined,
         state: json.data.state,
       });

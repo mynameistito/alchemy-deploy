@@ -82,8 +82,8 @@ const main = async (): Promise<number> => {
   const runUrl = `${serverUrl.value}/${repository.value}/actions/runs/${runId.value}`;
 
   const github = createGitHubApi({
-    apiUrl: apiUrl.value,
     owner,
+    apiUrl: apiUrl.value,
     repository: name,
     token: token.value,
   });
@@ -104,10 +104,10 @@ const main = async (): Promise<number> => {
     }
 
     const context: ReportContext = {
-      commitSha: commitSha.value,
       owner,
-      repository: name,
       runUrl,
+      commitSha: commitSha.value,
+      repository: name,
       stage: stage.value,
       worker: worker.value,
     };
@@ -143,6 +143,8 @@ const main = async (): Promise<number> => {
   };
 
   const result = await runPreviewReconcile({
+    cleanup,
+    diagnostic,
     candidates: async () => {
       const deployments = await github.listPreviewDeployments();
 
@@ -150,8 +152,6 @@ const main = async (): Promise<number> => {
         ? err(new Error(deployments.error.message))
         : ok(previewCandidates(deployments.value, worker.value));
     },
-    cleanup,
-    diagnostic,
     isPullRequestOpen: async (pullRequest) => {
       const pull = await github.getPullRequest(pullRequest);
 

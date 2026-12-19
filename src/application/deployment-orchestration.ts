@@ -157,9 +157,9 @@ const completeLinkFailure = async (
   await ports.diagnostic(`Deployment link resolution failed: ${error.message}`);
 
   const complete = await ports.report({
+    deploymentId,
     _tag: "complete",
     context: plan.context,
-    deploymentId,
     logsUrl: plan.context.runUrl,
     outcome: "failure",
   });
@@ -224,9 +224,9 @@ const runDeploy = async (
 
   let completeCommand: Extract<DeploymentReportCommand, { _tag: "complete" }> =
     {
+      deploymentId,
       _tag: "complete",
       context: plan.context,
-      deploymentId,
       logsUrl: resolvedLinks.logsUrl,
       outcome: successful(command, resolvedLinks.deploymentUrl)
         ? "success"

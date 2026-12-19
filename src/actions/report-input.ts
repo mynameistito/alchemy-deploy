@@ -122,10 +122,10 @@ const contextFrom = (
   }
 
   return ok({
-    commitSha,
     owner: owner.value,
-    repository,
     runUrl: `${serverUrl.value}/${repositoryPath.value}/actions/runs/${runId.value}`,
+    commitSha,
+    repository,
     stage,
     worker,
   });
@@ -167,8 +167,8 @@ const parseDeploymentCommand = (
     }
 
     const baseCommand = {
-      _tag: "complete" as const,
       context,
+      _tag: "complete" as const,
       deploymentId: deploymentId.value,
       logsUrl: logsUrl.value,
       outcome: parsedOutcome.value,
@@ -191,8 +191,8 @@ const parseDeploymentCommand = (
   }
 
   const baseCommand = {
-    _tag: "comment" as const,
     context,
+    _tag: "comment" as const,
     issueNumber: issueNumber.value,
     logsUrl: logsUrl.value,
     outcome: parsedOutcome.value,

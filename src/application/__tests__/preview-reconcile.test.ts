@@ -7,8 +7,8 @@ import { err, ok } from "@/shared/result.ts";
 
 const candidate = (stage: string, pullRequest: number): PreviewCandidate => ({
   pullRequest,
-  sha: "a".repeat(40),
   stage,
+  sha: "a".repeat(40),
   worker: "api",
 });
 
