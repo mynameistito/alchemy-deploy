@@ -62,14 +62,14 @@ Add an upload step after the credential-free Worker build in CI. Adjust `path` a
 
 ```yaml
 - name: Upload Worker Preview bundle
-  uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+  uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
   with:
     name: alchemy-worker
     path: path/to/built-worker/
     if-no-files-found: error
 ```
 
-Upload every runtime module and static asset needed by the bundle. For example, an artifact may contain `worker/index.js` and `site/` files. Set `preview-entrypoint: worker/index.js`, `preview-assets-directory: site`, and configure `preview-assets-config` as required by the production Worker. Do not upload Alchemy stack files or build scripts, and do not rely on executing a post-download build. Alchemy beta.79 reads the prebuilt files as bytes and uses `preview: { of: <production-worker> }`.
+Upload every runtime module and static asset needed by the bundle. For example, an artifact may contain `worker/index.js` and `site/` files. Set `preview-entrypoint: worker/index.js`, `preview-assets-directory: site`, and configure `preview-assets-config` as required by the production Worker. Do not upload Alchemy stack files or build scripts, and do not rely on executing a post-download build. Alchemy beta.88 reads the prebuilt files as bytes and uses `preview: { of: <production-worker> }`.
 
 Add these repository secrets:
 
@@ -182,7 +182,7 @@ The reusable workflow currently pins v3.1.8, which cannot accept Preview secrets
 
 These inputs support ordinary JSON values and secret strings only. JSON objects resembling D1, KV, Durable Object, service, or other native binding descriptors remain JSON values; they do not create native bindings. Use a separate trusted infrastructure configuration when those resources are needed. The action does not establish whether Cloudflare implicitly inherits omitted parent bindings; verify Preview isolation and access controls with non-sensitive fixtures before allowing untrusted code to run.
 
-This integration uses Alchemy `2.0.0-beta.88` and Effect `4.2.0`, including [Alchemy PR #1563](https://github.com/alchemy-run/alchemy/pull/1563). Branch/PR Previews are first-class resources: the trusted stack declares `preview: { of: parentWorker }`, updates the Preview named by the PR stage, and destroys that Preview without deleting or routing traffic to its production parent.
+This integration uses Alchemy `2.0.0-beta.88` and Effect `4.2.1`, including [Alchemy PR #1563](https://github.com/alchemy-run/alchemy/pull/1563). Branch/PR Previews are first-class resources: the trusted stack declares `preview: { of: parentWorker }`, updates the Preview named by the PR stage, and destroys that Preview without deleting or routing traffic to its production parent.
 
 The default Cloudflare preview state store must already be on API v9. Preview deployments and cleanup cannot bootstrap or upgrade the shared store. Coordinate the upgrade across production, preview, cleanup, and rollback clients before changing the store. Older clients reject v9. For a rollback, redeploy the previous application revision with a v9-compatible Alchemy client.
 

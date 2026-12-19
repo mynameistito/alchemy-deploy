@@ -105,8 +105,8 @@ export const parseNativeReferencePolicy = (
       Object.freeze({
         account,
         ownStack,
-        references: Object.freeze(values),
         stage,
+        references: Object.freeze(values),
       }) satisfies NativeReferencePolicy
     );
   } catch {

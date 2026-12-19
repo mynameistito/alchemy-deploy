@@ -45,8 +45,8 @@ const consumer: ConsumerCommand = {
 };
 
 const deployPlan = (): DeploymentOrchestrationPlan => ({
-  _tag: "deploy",
   consumer,
+  _tag: "deploy",
   context: context(),
   issueNumber: 42,
   links: {
@@ -173,7 +173,7 @@ describe("deployment orchestration", () => {
     });
 
     const result = await runDeploymentOrchestration(
-      { _tag: "cleanup", consumer, context: context() },
+      { consumer, _tag: "cleanup", context: context() },
       ports
     );
 
@@ -186,7 +186,7 @@ describe("deployment orchestration", () => {
     const { ports, reports } = portsFor();
 
     const result = await runDeploymentOrchestration(
-      { _tag: "cleanup", consumer, context: context() },
+      { consumer, _tag: "cleanup", context: context() },
       ports
     );
 

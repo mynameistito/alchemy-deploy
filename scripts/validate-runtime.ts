@@ -87,8 +87,8 @@ if (previewStackImport.exitCode !== 0) {
   );
 }
 
-if (packageJson.packageManager !== "bun@1.4.2") {
-  failures.push("package.json: packageManager must pin bun@1.4.2");
+if (packageJson.packageManager !== "bun@1.5.0") {
+  failures.push("package.json: packageManager must pin bun@1.5.0");
 }
 
 if (!lockText) {

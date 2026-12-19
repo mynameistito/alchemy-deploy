@@ -81,7 +81,7 @@ describe("composite action contract", () => {
     expect(reportSetup.uses).toBe(
       "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6"
     );
-    expect(reportSetup.with).toEqual({ "bun-version": "1.4.2" });
+    expect(reportSetup.with).toEqual({ "bun-version": "1.5.0" });
     expect(reportInstall["working-directory"]).toBe(
       `${actionPathExpression}/../..`
     );
@@ -490,7 +490,7 @@ describe("composite action contract", () => {
   test("clears deployment credentials from trusted setup and install steps", async () => {
     const steps = stepsFor(await action());
     const policySetup = stepNamed(steps, "Set up Bun for policy resolution");
-    expect(policySetup.with).toEqual({ "bun-version": "1.4.2" });
+    expect(policySetup.with).toEqual({ "bun-version": "1.5.0" });
 
     for (const name of [
       "Install trusted action dependencies",
@@ -511,7 +511,7 @@ describe("composite action contract", () => {
       record.parse(
         stepNamed(steps, "Set up Bun for artifact-only preview").with
       )
-    ).toEqual({ "bun-version": "1.4.2" });
+    ).toEqual({ "bun-version": "1.5.0" });
     expect(
       record.parse(stepNamed(steps, "Set up Bun from checked-out package").with)
     ).toEqual({ "bun-version-file": "package.json" });

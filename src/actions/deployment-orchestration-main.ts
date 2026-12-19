@@ -154,8 +154,8 @@ const main = async (): Promise<number> => {
   };
 
   const ports = {
-    consumer: runConsumerCommand,
     diagnostic,
+    consumer: runConsumerCommand,
     links: resolveLinks,
     recheck: () => recheckDeploymentPolicy(Bun.env, github),
     report: (reportCommand: Parameters<typeof runDeploymentReport>[1]) =>
@@ -184,8 +184,8 @@ const main = async (): Promise<number> => {
       ? {
           _tag: "deploy" as const,
           consumer: command,
-          context,
           issueNumber: context.stage.pullRequest,
+          context,
           links,
         }
       : { _tag: "deploy" as const, consumer: command, context, links };

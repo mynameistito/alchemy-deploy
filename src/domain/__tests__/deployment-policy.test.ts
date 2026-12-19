@@ -32,18 +32,18 @@ describe("deployment policy", () => {
         pullRequest: pr(),
         sha,
       })
-    ).toEqual({ kind: "deploy", sha, stage: "pr-42" });
+    ).toEqual({ sha, kind: "deploy", stage: "pr-42" });
   });
 
   test.each(["failure", "cancelled"])("refuses %s CI", (conclusion) => {
     expect(
       deploymentPolicy({
         branch: "feature",
-        conclusion,
         event: "pull_request",
         kind: "workflow_run",
         productionBranch: "main",
         pullRequest: pr(),
+        conclusion,
         sha,
       }).kind
     ).toBe("noop");
@@ -72,7 +72,7 @@ describe("deployment policy", () => {
         pullRequest: pr({ headRepositoryId: 8 }),
         sha,
       })
-    ).toEqual({ kind: "deploy", sha, stage: "pr-42" });
+    ).toEqual({ sha, kind: "deploy", stage: "pr-42" });
     expect(
       deploymentPolicy({
         branch: "feature",
@@ -110,8 +110,8 @@ describe("deployment policy", () => {
     };
 
     expect(deploymentPolicy(input)).toEqual({
-      kind: "deploy",
       sha,
+      kind: "deploy",
       stage: "prod",
     });
     expect(

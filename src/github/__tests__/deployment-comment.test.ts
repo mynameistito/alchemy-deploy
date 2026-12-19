@@ -35,8 +35,8 @@ describe("deployment comments", () => {
       owner: "owner",
       repository: "repo",
       runUrl: "https://github.com/owner/repo/actions/runs/1",
-      stage,
       updatedAt: new Date("2026-08-23T00:00:00.000Z"),
+      stage,
       worker,
     });
 

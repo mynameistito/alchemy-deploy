@@ -88,9 +88,9 @@ export const parseDeploymentUrlEnvironment = (
   }
 
   return ok({
+    outcome,
     accountId: accountId.value,
     logPath: logPath.value,
-    outcome,
     stage: stage.value,
     urlConfig: {
       previewUrlPattern: previewUrlPattern.value,
